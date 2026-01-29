@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Funciones Anónimas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #fafafa;
+      color: #333;
+    }
+    h2 {
+      color: #1a73e8;
+    }
+    section {
+      background: #fff;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    label, button {
+      display: block;
+      margin-top: 8px;
+    }
+    input {
+      padding: 6px;
+      width: 250px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Funciones Anónimas </h1>
+
+  <!-- Ejercicio 1 -->
+  <section>
+    <h2>1. ¿Par o Impar?</h2>
+    <label>Ingresa un número:
+      <input type="number" id="numParImpar">
+    </label>
+    <button onclick="verificarParImpar()">Verificar</button>
+    <p id="resParImpar"></p>
+  </section>
+
+  <!-- Ejercicio 2 -->
+  <section>
+    <h2>2. Saludo</h2>
+    <label>Ingresa tu nombre:
+      <input type="text" id="nombreSaludo">
+    </label>
+    <button onclick="mostrarSaludo()">Saludar</button>
+  </section>
+
+  <!-- Ejercicio 3 -->
+  <section>
+    <h2>3. Aplicar 10% de Descuento</h2>
+    <label>Precio:
+      <input type="number" id="precioDescuento">
+    </label>
+    <button onclick="calcularDescuento10()">Calcular</button>
+    <p id="resDescuento"></p>
+  </section>
+
+  <!-- Ejercicio 4 -->
+  <section>
+    <h2>4. Mostrar valores de 1 hasta N (Consola)</h2>
+    <label>Ingresa N:
+      <input type="number" id="numeroHastaN">
+    </label>
+    <button onclick="mostrarValores()">Mostrar en Consola</button>
+    <p>Abre la consola (F12) para ver los números.</p>
+  </section>
+
+  <script>
+
+    // ➤ Función anónima que determina si un número es par o impar
+    const parImpar = function(n) {
+      return n % 2 === 0 ? "Par" : "Impar";
+    };
+
+    function verificarParImpar() {
+      const n = parseInt(document.getElementById("numParImpar").value);
+      document.getElementById("resParImpar").innerText =
+        "Resultado: " + parImpar(n);
+    }
+
+    // ➤ Función anónima que muestra un saludo
+    const saludar = function(nombre) {
+      alert("¡Hola, " + nombre + "!");
+    };
+
+    function mostrarSaludo() {
+      const nombre = document.getElementById("nombreSaludo").value;
+      saludar(nombre);
+    }
+
+    // ➤ Función anónima que calcula 10% de descuento
+    const aplicarDescuento10 = function(precio) {
+      return precio * 0.90;
+    };
+
+    function calcularDescuento10() {
+      const p = parseFloat(document.getElementById("precioDescuento").value);
+      document.getElementById("resDescuento").innerText =
+        "Precio con 10% de descuento: " + aplicarDescuento10(p);
+    }
+
+    // ➤ Función anónima que muestra del 1 al N en consola
+    const mostrar1hastaN = function(n) {
+      for (let i = 1; i <= n; i++) {
+        console.log(i);
+      }
+    };
+
+    function mostrarValores() {
+      const n = parseInt(document.getElementById("numeroHastaN").value);
+      console.clear();
+      mostrar1hastaN(n);
+      alert("Valores mostrados en la consola 👇");
+    }
+
+  </script>
+</body>
+</html>

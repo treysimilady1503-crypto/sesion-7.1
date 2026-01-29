@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Funciones Flecha (Arrow Functions)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f8;
+      padding: 20px;
+      color: #333;
+    }
+    section {
+      background: #fff;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      color: #2a4d69;
+    }
+    label, button {
+      display: block;
+      margin-top: 8px;
+    }
+    input {
+      padding: 6px;
+      width: 250px;
+    }
+    p {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Funciones con Flecha (Arrow Functions)</h1>
+
+  <!-- Ejercicio 1 -->
+  <section>
+    <h2>1. Cuadrado de un número</h2>
+    <label>Ingresa un número:
+      <input type="number" id="numCuadrado">
+    </label>
+    <button onclick="mostrarCuadrado()">Calcular Cuadrado</button>
+    <p id="resCuadrado"></p>
+  </section>
+
+  <!-- Ejercicio 2 -->
+  <section>
+    <h2>2. ¿Mayor o menor de edad?</h2>
+    <label>Ingresa tu edad:
+      <input type="number" id="edad">
+    </label>
+    <button onclick="verificarEdad()">Verificar</button>
+    <p id="resEdad"></p>
+  </section>
+
+  <!-- Ejercicio 3 -->
+  <section>
+    <h2>3. Sumar números de un Array</h2>
+    <label>Ingresa números separados por coma:
+      <input type="text" id="arrNumeros">
+    </label>
+    <button onclick="sumarArray()">Sumar</button>
+    <p id="resArray"></p>
+  </section>
+
+  <!-- Ejercicio 4 -->
+  <section>
+    <h2>4. Suma total de un Array (otra versión)</h2>
+    <label>Ingresa números separados por coma:
+      <input type="text" id="arrNumeros2">
+    </label>
+    <button onclick="sumarArrayTotal()">Sumar Total</button>
+    <p id="resArray2"></p>
+  </section>
+
+  <script>
+
+    // ➤ 1. Función flecha que retorna el cuadrado
+    const cuadrado = n => n * n;
+
+    function mostrarCuadrado() {
+      const n = parseFloat(document.getElementById("numCuadrado").value);
+      document.getElementById("resCuadrado").innerText =
+        "Cuadrado: " + cuadrado(n);
+    }
+
+    // ➤ 2. Función flecha que retorna mayor o menor de edad
+    const esMayorEdad = edad => edad >= 18 ? "Mayor de edad" : "Menor de edad";
+
+    function verificarEdad() {
+      const e = parseInt(document.getElementById("edad").value);
+      document.getElementById("resEdad").innerText =
+        esMayorEdad(e);
+    }
+
+    // ➤ 3. Sumar números de un Array usando arrow function
+    const sumarNumeros = arr => {
+      let sum = 0;
+      arr.forEach(num => sum += parseFloat(num));
+      return sum;
+    };
+
+    function sumarArray() {
+      const arrText = document.getElementById("arrNumeros").value;
+      const arr = arrText.split(",").map(x => x.trim());
+      document.getElementById("resArray").innerText =
+        "Suma: " + sumarNumeros(arr);
+    }
+
+    // ➤ 4. Otra función flecha que retorne la suma total
+    const sumaTotal = arr => arr.reduce((acum, cur) => acum + parseFloat(cur), 0);
+
+    function sumarArrayTotal() {
+      const arrText = document.getElementById("arrNumeros2").value;
+      const arr = arrText.split(",").map(x => x.trim());
+      document.getElementById("resArray2").innerText =
+        "Suma total: " + sumaTotal(arr);
+    }
+
+  </script>
+
+</body>
+</html>

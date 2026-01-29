@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 1 - Área Rectángulo</title>
+  <style>
+    body { background: #e3f2fd; font-family: Arial, sans-serif; color: #0d47a1; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Área de un Rectángulo</h1>
+  <label>Ancho: <input type="number" id="ancho"></label><br><br>
+  <label>Altura: <input type="number" id="altura"></label><br><br>
+  <button onclick="mostrarArea()">Calcular</button>
+  <p id="resultado"></p>
+
+  <script>
+    function calcularAreaRectangulo(ancho, altura) {
+      return ancho * altura;
+    }
+
+    function mostrarArea() {
+      const ancho = parseFloat(document.getElementById("ancho").value);
+      const altura = parseFloat(document.getElementById("altura").value);
+      document.getElementById("resultado").innerText =
+        "Área: " + calcularAreaRectangulo(ancho, altura);
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 2 - Número Mayor</title>
+  <style>
+    body { background: #fff3e0; font-family: Arial, sans-serif; color: #bf360c; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>¿Cuál número es mayor?</h1>
+  <label>Número 1: <input type="number" id="num1"></label><br><br>
+  <label>Número 2: <input type="number" id="num2"></label><br><br>
+  <button onclick="mostrarMayor()">Mostrar Mayor</button>
+  <p id="resultado"></p>
+
+  <script>
+    function mayorDeDos(a, b) {
+      if (a > b) return a;
+      else if (b > a) return b;
+      else return "Son iguales";
+    }
+
+    function mostrarMayor() {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      document.getElementById("resultado").innerText =
+        "Resultado: " + mayorDeDos(n1, n2);
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 3 - Convertir Dólares</title>
+  <style>
+    body { background: #e8f5e9; font-family: Arial, sans-serif; color: #1b5e20; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Convertir Dólares a Moneda Local</h1>
+  <label>Dólares: <input type="number" id="dolares"></label><br><br>
+  <button onclick="convertir()">Convertir</button>
+  <p id="resultado"></p>
+
+  <script>
+    function convertirDolares(cantidad) {
+      const tasaConversion = 3.50; // 3.50 de ejemplo (cambia al valor real)
+      return cantidad * tasaConversion;
+    }
+
+    function convertir() {
+      const dolares = parseFloat(document.getElementById("dolares").value);
+      document.getElementById("resultado").innerText =
+        "Moneda Local: " + convertirDolares(dolares);
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 4 - Contar Letras</title>
+  <style>
+    body { background: #f3e5f5; font-family: Arial, sans-serif; color: #4a148c; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Contar Letras de una Cadena</h1>
+  <label>Texto: <input type="text" id="texto"></label><br><br>
+  <button onclick="contarLetras()">Contar</button>
+  <p id="resultado"></p>
+
+  <script>
+    function contarCaracteres(cadena) {
+      return cadena.length;
+    }
+
+    function contarLetras() {
+      const texto = document.getElementById("texto").value;
+      document.getElementById("resultado").innerText =
+        "Cantidad de letras: " + contarCaracteres(texto);
+    }
+  </script>
+</body>
+</html>
